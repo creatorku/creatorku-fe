@@ -15,13 +15,23 @@ const CtaSection: React.FC = () => {
           <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-10">
             Join thousands of content creators who are showcasing their value to brands and growing their business.
           </p>
-          <Button 
-            size="lg" 
-            className="bg-[#ff912c] hover:bg-[#e8821e] text-white"
-            asChild
-          >
-            <Link to="/register">Get Started Today</Link>
-          </Button>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <Button 
+              size="lg" 
+              className="bg-[#ff912c] hover:bg-[#e8821e] text-white"
+              asChild
+            >
+              <Link to="/register">Get Started Today</Link>
+            </Button>
+            <Button 
+              size="lg" 
+              variant="outline" 
+              className="border-white text-white hover:bg-white/10"
+              asChild
+            >
+              <Link to="/p/demo">See Sample Portfolio</Link>
+            </Button>
+          </div>
         </div>
       </Container>
     </div>
