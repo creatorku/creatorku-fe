@@ -1,5 +1,5 @@
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import { 
   PieChart, 
   Pie, 
@@ -11,7 +11,9 @@ import {
   XAxis, 
   YAxis, 
   CartesianGrid, 
-  Tooltip 
+  Tooltip,
+  LineChart,
+  Line
 } from 'recharts';
 
 interface PieChartData {
@@ -27,11 +29,12 @@ interface BarChartData {
 
 interface DemographicsChartProps {
   title: string;
-  type: 'pie' | 'bar';
+  type: 'pie' | 'bar' | 'line';
   data: PieChartData[] | BarChartData[];
+  hideTitle?: boolean;
 }
 
-const DemographicsChart: React.FC<DemographicsChartProps> = ({ title, type, data }) => {
+const DemographicsChart: React.FC<DemographicsChartProps> = ({ title, type, data, hideTitle = false }) => {
   const renderPieChart = () => {
     const pieData = data as PieChartData[];
     
@@ -92,10 +95,35 @@ const DemographicsChart: React.FC<DemographicsChartProps> = ({ title, type, data
     );
   };
   
+  const renderLineChart = () => {
+    const lineData = data as BarChartData[];
+    
+    return (
+      <ResponsiveContainer width="100%" height={300}>
+        <LineChart
+          data={lineData}
+          margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
+        >
+          <CartesianGrid strokeDasharray="3 3" />
+          <XAxis dataKey="name" />
+          <YAxis />
+          <Tooltip />
+          <Line 
+            type="monotone" 
+            dataKey="value" 
+            stroke="#7573c0" 
+            strokeWidth={2}
+          />
+        </LineChart>
+      </ResponsiveContainer>
+    );
+  };
+  
   return (
     <div className="card-wrapper">
-      <h3 className="text-xl font-semibold mb-6">{title}</h3>
-      {type === 'pie' ? renderPieChart() : renderBarChart()}
+      {!hideTitle && <h3 className="text-xl font-semibold mb-6">{title}</h3>}
+      {type === 'pie' ? renderPieChart() : 
+       type === 'line' ? renderLineChart() : renderBarChart()}
     </div>
   );
 };

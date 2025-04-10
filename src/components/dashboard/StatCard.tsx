@@ -1,12 +1,12 @@
 
 import React from 'react';
-import { ArrowUpRight, ArrowDownRight, Eye, Users, Video } from 'lucide-react';
+import { ArrowUpRight, ArrowDownRight, Eye, Users, Video, Zap, BarChart3, TrendingUp } from 'lucide-react';
 
 interface StatCardProps {
   title: string;
   value: string | number;
   change: number;
-  type: 'views' | 'subscribers' | 'videos';
+  type: 'views' | 'subscribers' | 'videos' | 'audience' | 'engagement' | 'growth';
 }
 
 const StatCard: React.FC<StatCardProps> = ({ title, value, change, type }) => {
@@ -20,6 +20,12 @@ const StatCard: React.FC<StatCardProps> = ({ title, value, change, type }) => {
         return <Users size={24} className="text-white" />;
       case 'videos':
         return <Video size={24} className="text-white" />;
+      case 'audience':
+        return <Users size={24} className="text-white" />;
+      case 'engagement':
+        return <BarChart3 size={24} className="text-white" />;
+      case 'growth':
+        return <TrendingUp size={24} className="text-white" />;
       default:
         return <Eye size={24} className="text-white" />;
     }
