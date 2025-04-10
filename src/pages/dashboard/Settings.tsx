@@ -300,7 +300,7 @@ const Settings: React.FC = () => {
                   <div>
                     <p className="font-medium">How do I connect my YouTube channel?</p>
                     <p className="text-sm text-gray-600 mt-1">
-                      Go to Dashboard > Profile, then click on the "Connect" button next to YouTube. Follow the OAuth process to authorize Creatorku to access your channel data.
+                      Go to Dashboard {'>'} Profile, then click on the "Connect" button next to YouTube. Follow the OAuth process to authorize Creatorku to access your channel data.
                     </p>
                   </div>
                   
