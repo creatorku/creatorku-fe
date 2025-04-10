@@ -1,39 +1,53 @@
 
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { Container } from '@/components/ui/container';
+import Link from 'next/link';
+import Image from 'next/image';
 
 const HeroSection: React.FC = () => {
   return (
-    <section className="py-20 px-4 md:px-8">
-      <div className="container mx-auto text-center">
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-          <span>SaaS for </span>
-          <span className="text-brand-orange">digital resume</span>
-          <span> with advanced </span>
-          <span className="text-brand-orange">analytics</span>
-          <span> insights for </span>
-          <span className="text-brand-purple">Streamer.</span>
-        </h1>
-        
-        <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-10">
-          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ullam impedit, cupiditate dolor, libero possimus eveniet laborum voluptates laboriosam a dolore beatae hic, alias facilis rerum officia molestias expedita illo animi!
-        </p>
-        
-        <div className="flex flex-col sm:flex-row justify-center gap-4">
-          <Link to="/register">
-            <Button className="w-full sm:w-auto px-8 py-6 text-lg bg-brand-purple hover:bg-brand-purple/90">
-              Start for free
-            </Button>
-          </Link>
-          <Link to="/demo">
-            <Button variant="outline" className="w-full sm:w-auto px-8 py-6 text-lg border-brand-purple text-brand-purple hover:bg-brand-purple/10">
-              Request a demo
-            </Button>
-          </Link>
+    <div className="relative bg-white overflow-hidden">
+      <Container className="py-24 md:py-32">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div className="space-y-8">
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
+              <span className="block text-gray-900">Elevate Your</span>
+              <span className="block text-[#ff912c]">Creator Profile</span>
+            </h1>
+            <p className="text-lg md:text-xl text-gray-600 max-w-xl">
+              Showcase your social media analytics and create professional portfolios to impress brands and grow your creator business.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Button 
+                size="lg" 
+                className="bg-[#ff912c] hover:bg-[#e8821e] text-white"
+                asChild
+              >
+                <Link href="/register">Get Started Free</Link>
+              </Button>
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="border-[#7573c0] text-[#7573c0] hover:bg-[#7573c0] hover:text-white"
+                asChild
+              >
+                <Link href="/login">Sign In</Link>
+              </Button>
+            </div>
+          </div>
+          <div className="relative h-[400px] md:h-[500px]">
+            <Image 
+              src="/placeholder.svg" 
+              alt="Creatorku Dashboard Preview" 
+              fill
+              className="object-contain"
+              priority
+            />
+          </div>
         </div>
-      </div>
-    </section>
+      </Container>
+    </div>
   );
 };
 
