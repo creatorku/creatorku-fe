@@ -1,6 +1,6 @@
 
 import React from 'react';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -27,18 +27,18 @@ const Navbar: React.FC<NavbarProps> = ({
       <Container>
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
-            <Link href="/" className="font-bold text-xl text-[#ff912c]">
+            <Link to="/" className="font-bold text-xl text-[#ff912c]">
               Creatorku
             </Link>
             
             <nav className="hidden md:ml-10 md:flex space-x-8">
-              <Link href="/" className="text-gray-500 hover:text-gray-900">
+              <Link to="/" className="text-gray-500 hover:text-gray-900">
                 Home
               </Link>
-              <Link href="#features" className="text-gray-500 hover:text-gray-900">
+              <Link to="#features" className="text-gray-500 hover:text-gray-900">
                 Features
               </Link>
-              <Link href="#pricing" className="text-gray-500 hover:text-gray-900">
+              <Link to="#pricing" className="text-gray-500 hover:text-gray-900">
                 Pricing
               </Link>
             </nav>
@@ -67,17 +67,17 @@ const Navbar: React.FC<NavbarProps> = ({
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem asChild>
-                      <Link href="/dashboard">Dashboard</Link>
+                      <Link to="/dashboard">Dashboard</Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link href="/dashboard/profile">Profile</Link>
+                      <Link to="/dashboard/profile">Profile</Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link href="/dashboard/settings">Settings</Link>
+                      <Link to="/dashboard/settings">Settings</Link>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem asChild>
-                      <Link href="/logout">Log out</Link>
+                      <Link to="/logout">Log out</Link>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -85,10 +85,10 @@ const Navbar: React.FC<NavbarProps> = ({
             ) : (
               <div className="flex space-x-4">
                 <Button variant="ghost" asChild>
-                  <Link href="/login">Sign in</Link>
+                  <Link to="/login">Sign in</Link>
                 </Button>
                 <Button className="bg-[#ff912c] hover:bg-[#e8821e] text-white" asChild>
-                  <Link href="/register">Sign up</Link>
+                  <Link to="/register">Sign up</Link>
                 </Button>
               </div>
             )}

@@ -2,7 +2,7 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 
 const CtaSection: React.FC = () => {
   return (
@@ -20,7 +20,7 @@ const CtaSection: React.FC = () => {
             className="bg-[#ff912c] hover:bg-[#e8821e] text-white"
             asChild
           >
-            <Link href="/register">Get Started Today</Link>
+            <Link to="/register">Get Started Today</Link>
           </Button>
         </div>
       </Container>

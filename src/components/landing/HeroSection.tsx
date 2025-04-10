@@ -2,8 +2,7 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
-import Link from 'next/link';
-import Image from 'next/image';
+import { Link } from 'react-router-dom';
 
 const HeroSection: React.FC = () => {
   return (
@@ -24,7 +23,7 @@ const HeroSection: React.FC = () => {
                 className="bg-[#ff912c] hover:bg-[#e8821e] text-white"
                 asChild
               >
-                <Link href="/register">Get Started Free</Link>
+                <Link to="/register">Get Started Free</Link>
               </Button>
               <Button 
                 size="lg" 
@@ -32,17 +31,15 @@ const HeroSection: React.FC = () => {
                 className="border-[#7573c0] text-[#7573c0] hover:bg-[#7573c0] hover:text-white"
                 asChild
               >
-                <Link href="/login">Sign In</Link>
+                <Link to="/login">Sign In</Link>
               </Button>
             </div>
           </div>
           <div className="relative h-[400px] md:h-[500px]">
-            <Image 
+            <img 
               src="/placeholder.svg" 
               alt="Creatorku Dashboard Preview" 
-              fill
-              className="object-contain"
-              priority
+              className="object-contain w-full h-full"
             />
           </div>
         </div>

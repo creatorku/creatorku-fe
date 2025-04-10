@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Container } from '@/components/ui/container';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 
 const Footer: React.FC = () => {
   return (
@@ -20,17 +20,17 @@ const Footer: React.FC = () => {
               <h3 className="text-sm font-semibold text-gray-900 mb-4">PRODUCT</h3>
               <ul className="space-y-3">
                 <li>
-                  <Link href="#features" className="text-gray-600 hover:text-gray-900">
+                  <Link to="#features" className="text-gray-600 hover:text-gray-900">
                     Features
                   </Link>
                 </li>
                 <li>
-                  <Link href="#pricing" className="text-gray-600 hover:text-gray-900">
+                  <Link to="#pricing" className="text-gray-600 hover:text-gray-900">
                     Pricing
                   </Link>
                 </li>
                 <li>
-                  <Link href="#testimonials" className="text-gray-600 hover:text-gray-900">
+                  <Link to="#testimonials" className="text-gray-600 hover:text-gray-900">
                     Testimonials
                   </Link>
                 </li>
@@ -41,17 +41,17 @@ const Footer: React.FC = () => {
               <h3 className="text-sm font-semibold text-gray-900 mb-4">COMPANY</h3>
               <ul className="space-y-3">
                 <li>
-                  <Link href="/about" className="text-gray-600 hover:text-gray-900">
+                  <Link to="/about" className="text-gray-600 hover:text-gray-900">
                     About
                   </Link>
                 </li>
                 <li>
-                  <Link href="/blog" className="text-gray-600 hover:text-gray-900">
+                  <Link to="/blog" className="text-gray-600 hover:text-gray-900">
                     Blog
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="text-gray-600 hover:text-gray-900">
+                  <Link to="/contact" className="text-gray-600 hover:text-gray-900">
                     Contact
                   </Link>
                 </li>
@@ -62,12 +62,12 @@ const Footer: React.FC = () => {
               <h3 className="text-sm font-semibold text-gray-900 mb-4">LEGAL</h3>
               <ul className="space-y-3">
                 <li>
-                  <Link href="/privacy" className="text-gray-600 hover:text-gray-900">
+                  <Link to="/privacy" className="text-gray-600 hover:text-gray-900">
                     Privacy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/terms" className="text-gray-600 hover:text-gray-900">
+                  <Link to="/terms" className="text-gray-600 hover:text-gray-900">
                     Terms
                   </Link>
                 </li>
