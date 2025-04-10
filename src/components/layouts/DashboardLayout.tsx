@@ -34,10 +34,10 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   };
 
   const navItems = [
-    { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+    { name: 'Overview', path: '/dashboard/overview', icon: LayoutDashboard },
     { name: 'YouTube Analytics', path: '/dashboard/youtube', icon: Youtube },
     { name: 'Instagram Analytics', path: '/dashboard/instagram', icon: Instagram },
-    { name: 'Digital Portfolio', path: '/dashboard/portfolio', icon: FileText },
+    { name: 'Digital Portfolio', path: '/dashboard/digital-portfolio', icon: FileText },
     { name: 'Profile', path: '/dashboard/profile', icon: User },
     { name: 'Settings', path: '/dashboard/settings', icon: Settings },
   ];
