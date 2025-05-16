@@ -2,8 +2,14 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AuthProvider } from "./hooks/useAuth";
+import {
+	BrowserRouter,
+	Routes,
+	Route,
+	Navigate,
+	Outlet,
+} from "react-router-dom";
+import useAuth, { AuthProvider } from "./hooks/useAuth";
 
 // Landing pages
 import Index from "./pages/Index";
@@ -23,14 +29,40 @@ import Settings from "./pages/dashboard/Settings";
 import Portfolio from "./pages/portfolio/Portfolio";
 
 // Protected route component
-const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-	const isAuthenticated = localStorage.getItem("isAuthenticated") === "true";
+const ProtectedRoute = () => {
+	const { isAuthenticated, isLoading } = useAuth();
+
+	if (isLoading) {
+		return <div>Loading...</div>; // Show a loading state while checking authentication
+	}
 
 	if (!isAuthenticated) {
 		return <Navigate to="/login" replace />;
 	}
 
-	return <>{children}</>;
+	return (
+		<>
+			<Outlet />
+		</>
+	);
+};
+
+const PublicOnlyRoute = () => {
+	const { isAuthenticated, isLoading } = useAuth();
+
+	if (isLoading) {
+		return <div>Loading...</div>; // Show a loading state while checking authentication
+	}
+
+	if (isAuthenticated) {
+		return <Navigate to="/dashboard" replace />;
+	}
+
+	return (
+		<>
+			<Outlet />
+		</>
+	);
 };
 
 const queryClient = new QueryClient();
@@ -45,59 +77,27 @@ const App = () => (
 					<Routes>
 						{/* Public routes */}
 						<Route path="/" element={<Index />} />
-						<Route path="/login" element={<Login />} />
-						<Route path="/register" element={<Register />} />
+						<Route
+							path="/portfolio/:username"
+							element={<Portfolio />}
+						/>
 
-						{/* Public portfolio route */}
-						<Route path="/p/:username" element={<Portfolio />} />
-
-						{/* Protected dashboard routes */}
-						<Route path="dashboard">
-							<Route
-								index
-								element={
-									<ProtectedRoute>
-										<Overview />
-									</ProtectedRoute>
-								}
-							></Route>
-
-							<Route
-								path="profile"
-								element={
-									<ProtectedRoute>
-										<Profile />
-									</ProtectedRoute>
-								}
-							/>
-							<Route
-								path="digital-portfolio"
-								element={
-									<ProtectedRoute>
-										<DigitalPortfolio />
-									</ProtectedRoute>
-								}
-							/>
-							<Route
-								path="settings"
-								element={
-									<ProtectedRoute>
-										<Settings />
-									</ProtectedRoute>
-								}
-							/>
+						<Route element={<PublicOnlyRoute />}>
+							<Route path="/login" element={<Login />} />
+							<Route path="/register" element={<Register />} />
 						</Route>
 
-						{/* <Route path="/dashboard" element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            }  />
-            <Route path="/dashboard/overview" element={
-              <ProtectedRoute>
-              <Overview />
-            </ProtectedRoute>
-            } /> */}
+						{/* Protected dashboard routes */}
+						<Route path="/dashboard" element={<ProtectedRoute />}>
+							<Route index element={<Overview />}></Route>
+
+							<Route path="profile" element={<Profile />} />
+							<Route
+								path="digital-portfolio"
+								element={<DigitalPortfolio />}
+							/>
+							<Route path="settings" element={<Settings />} />
+						</Route>
 
 						{/* Logout route */}
 						<Route
