@@ -1,10 +1,5 @@
 import { api, ApiResponse } from "./axios";
-import {
-	clearToken,
-	getUser,
-	setToken,
-	setUser,
-} from "../lib/helpers/authHelpers";
+import { clearToken, setToken } from "../lib/helpers/authHelpers";
 
 interface LoginBody {
 	username_or_email: string;
@@ -32,7 +27,9 @@ const login = async (body: LoginBody, rememberMe: boolean = false) => {
 
 			return {
 				status: "success",
-				token: response.data.data.token,
+				user: response.data.data.user as Record<string, unknown>,
+				token: response.data.data.token as string,
+				...response.data.data,
 			};
 		}
 
@@ -57,7 +54,8 @@ const register = async (body: RegisterBody) => {
 		if (response.data.code === 201) {
 			return {
 				status: "success",
-				...response.data,
+				user: response.data.data.user as Record<string, unknown>,
+				...response.data.data,
 			};
 		}
 

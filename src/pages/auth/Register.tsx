@@ -6,9 +6,11 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { login, register } from "../../api/auth";
-import { setToken } from "../../lib/helpers/authHelpers";
+import { setUser } from "../../lib/helpers/authHelpers";
+import useAuth from "../../hooks/useAuth";
 
 const Register: React.FC = () => {
+	const { updateAuthState } = useAuth();
 	const navigate = useNavigate();
 	const { toast } = useToast();
 	const [name, setName] = useState("");
@@ -66,17 +68,20 @@ const Register: React.FC = () => {
 				});
 
 				if (loginResponse.status === "success") {
-					setToken(loginResponse.token as string);
+					setUser(loginResponse.user);
+					updateAuthState();
 					toast({
 						title: "Account created!",
 						description: "You have successfully registered.",
 						variant: "default",
 					});
+					setIsLoading(false);
+
+					navigate("/dashboard");
 				}
 			}
-			navigate("/dashboard");
 		} catch (error) {
-			console.error("Registration error: ", error);
+			setIsLoading(false);
 			toast({
 				title: "Registration failed",
 				description:
@@ -84,8 +89,6 @@ const Register: React.FC = () => {
 					"An error occurred, please check your credentials and try again.",
 				variant: "destructive",
 			});
-		} finally {
-			setIsLoading(false);
 		}
 	};
 

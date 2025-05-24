@@ -5,11 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
-import { getUserProfile, login } from "../../api/auth";
-import { getUser, setUser } from "../../lib/helpers/authHelpers";
+import { login } from "../../api/auth";
+import { setUser } from "../../lib/helpers/authHelpers";
+import useAuth from "../../hooks/useAuth";
 
 const Login: React.FC = () => {
 	const navigate = useNavigate();
+	const { updateAuthState } = useAuth();
 	const { toast } = useToast();
 	const [usernameOrEmail, setUsernameOrEmail] = useState("");
 	const [password, setPassword] = useState("");
@@ -30,31 +32,24 @@ const Login: React.FC = () => {
 			);
 
 			if (loginResponse.status === "success") {
-				const userResponse = await getUserProfile();
-				console.log("User response: ", userResponse);
-
-				if (userResponse.status === "success") {
-					const user = userResponse.data;
-					setUser(user);
-				}
-
+				setUser(loginResponse.user, rememberMe);
+				updateAuthState();
 				toast({
 					title: "Login successful",
 					description: "You have successfully logged in.",
 					variant: "default",
 				});
+				setIsLoading(false);
+				navigate("/dashboard");
 			}
-
-			navigate("/dashboard");
 		} catch (error) {
 			console.error("Login error: ", error);
+			setIsLoading(false);
 			toast({
 				title: "Login failed",
 				description: "An error occurred, please try again.",
 				variant: "destructive",
 			});
-		} finally {
-			setIsLoading(false);
 		}
 	};
 

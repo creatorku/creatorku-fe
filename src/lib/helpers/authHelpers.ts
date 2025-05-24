@@ -73,8 +73,12 @@ export const clearToken = (): void => {
 /**
  * @param user - The user object to set in cookies
  */
-export const setUser = (user: Record<string, unknown>): void => {
+export const setUser = (
+	user: Record<string, unknown>,
+	rememberMe: boolean = false
+): void => {
 	Cookies.set("user", JSON.stringify(user), {
+		expires: rememberMe ? 30 : 3,
 		path: "/",
 		sameSite: "Strict",
 		secure: import.meta.env.PROD,

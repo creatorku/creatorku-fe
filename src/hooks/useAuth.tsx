@@ -8,11 +8,13 @@ import { useNavigate } from "react-router-dom";
 interface AuthContextType {
 	isAuthenticated: boolean;
 	isLoading: boolean;
+	updateAuthState: () => void;
 }
 
 const AuthContext = createContext<AuthContextType>({
 	isAuthenticated: false,
 	isLoading: true,
+	updateAuthState: () => {},
 });
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -22,9 +24,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 	const [isLoading, setIsLoading] = useState<boolean>(true);
 	const navigate = useNavigate();
 
+	const updateAuthState = () => {
+		setIsAuthenticated(checkAuth());
+	};
+
 	useEffect(() => {
-		// Check authentication status on mount
-		const authStatus = checkAuth();
 		setIsAuthenticated(checkAuth());
 		setIsLoading(false);
 	}, []);
@@ -42,7 +46,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 	}, [isAuthenticated, navigate]);
 
 	return (
-		<AuthContext.Provider value={{ isAuthenticated, isLoading }}>
+		<AuthContext.Provider
+			value={{ isAuthenticated, isLoading, updateAuthState }}
+		>
 			{children}
 		</AuthContext.Provider>
 	);
