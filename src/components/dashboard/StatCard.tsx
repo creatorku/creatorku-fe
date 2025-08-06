@@ -9,6 +9,7 @@ import {
 	BarChart3,
 	TrendingUp,
 } from "lucide-react";
+import { Skeleton } from "../ui/skeleton";
 
 interface StatCardProps {
 	title: string;
@@ -21,9 +22,16 @@ interface StatCardProps {
 		| "audience"
 		| "engagement"
 		| "growth";
+	isSkeleton?: boolean;
 }
 
-const StatCard: React.FC<StatCardProps> = ({ title, value, change, type }) => {
+const StatCard: React.FC<StatCardProps> = ({
+	title,
+	value,
+	change,
+	type,
+	isSkeleton,
+}) => {
 	const isPositive = change >= 0;
 
 	const getIcon = () => {
@@ -44,6 +52,29 @@ const StatCard: React.FC<StatCardProps> = ({ title, value, change, type }) => {
 				return <Eye size={24} className="text-white" />;
 		}
 	};
+
+	if (isSkeleton) {
+		return (
+			<div className="stat-card">
+				<div className="flex flex-col gap-1.5">
+					<div className="flex justify-between items-start">
+						<div className="metric-title skeleton">
+							<Skeleton className="w-24 h-4" />
+						</div>
+						<div className="bg-white/20 p-3 rounded-full">
+							<Zap size={24} className="text-white" />
+						</div>
+					</div>
+					<div className="metric-value skeleton">
+						<Skeleton className="w-16 h-6" />
+					</div>
+					<div className="metric-change skeleton">
+						<Skeleton className="w-32 h-4" />
+					</div>
+				</div>
+			</div>
+		);
+	}
 
 	return (
 		<div className="stat-card">

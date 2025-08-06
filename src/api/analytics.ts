@@ -1,109 +1,87 @@
+import {
+	SocialConnected,
+	YoutubeData,
+	InstagramData,
+	InstagramConnectBody,
+	YoutubeConnectBody,
+} from "../lib/interface/interfaceAnalytics";
 import { api, ApiResponse } from "./axios";
 
-interface YoutubeConnectBody {
-	authorization_code: string;
-	redirect_uri: string;
-}
-
-interface InstagramConnectBody {
-	instagram_business_account_id: string;
-	access_token: string;
-	refresh_token: string;
-	expires_in: number;
-	obtained_at: number;
-}
-
-const getCurrentConnections = async () => {
+const getApiHandler = async <T = unknown>(url: string) => {
 	try {
-		const response = await api.get<ApiResponse>("/api/connections");
+		const response = await api.get<ApiResponse<T>>(url);
 
 		if (response.data.code === 200) {
 			return {
 				status: "success",
 				data: response.data.data,
 			};
+		} else {
+			return {
+				status: "error",
+				data: null,
+			};
 		}
-
+	} catch (error) {
+		console.error(`Error fetching data from ${url}: `, error);
 		return {
-			status: "failed",
-			message: response.data.message,
+			status: "error",
+			data: null,
 		};
-	} catch (error) {
-		console.error("Error fetching connections: ", error);
-		throw error;
 	}
 };
 
-const connectYoutube = async (body: YoutubeConnectBody) => {
+const postApiHandler = async <T = unknown>(url: string, body: object) => {
 	try {
-		const response = await api.post<ApiResponse>(
-			"/api/connect/youtube",
-			body
-		);
+		const response = await api.post<ApiResponse<T>>(url, body);
 
 		if (response.data.code === 200) {
 			return {
 				status: "success",
 				data: response.data.data,
 			};
-		}
-	} catch (error) {
-		console.error("Error connecting to YouTube: ", error);
-		throw error;
-	}
-};
-
-const disconnectYoutube = async () => {
-	try {
-		const response = await api.post<ApiResponse>("/api/disconnect/youtube");
-
-		if (response.data.code === 200) {
+		} else {
 			return {
-				status: "success",
-				data: response.data.data,
+				status: "error",
+				data: null,
 			};
 		}
 	} catch (error) {
-		console.error("Error disconnecting from YouTube: ", error);
-		throw error;
-	}
-};
-
-const getYoutubeData = async () => {
-	try {
-		const response = await api.get<ApiResponse>("/api/analytic/youtube");
-
-		if (response.data.code === 200) {
-			return {
-				status: "success",
-				data: response.data.data,
-			};
-		}
+		console.error(`Error posting data to ${url}: `, error);
 		return {
-			status: "failed",
-			message: response.data.message,
+			status: "error",
+			data: null,
 		};
-	} catch (error) {
-		console.error("Error fetching YouTube data: ", error);
-		throw error;
 	}
 };
 
-const connectInstagram = async (body: InstagramConnectBody) => {
-	try {
-		const response = await api.post<ApiResponse>(
-			"/api/connect/instagram",
-			body
-		);
+const getCurrentConnections = async () =>
+	await getApiHandler<SocialConnected>("/api/me/connected");
 
-		if (response.data.code === 200) {
-			return {
-				status: "success",
-				data: response.data.data,
-			};
-		}
-	} catch (error) {
-		console.error("Error connecting to Instagram: ", error);
-		throw error;
-	}
+const connectYoutube = async (body: YoutubeConnectBody) =>
+	await postApiHandler("/api/connect/youtube", body);
+
+const disconnectYoutube = async () =>
+	await postApiHandler("/api/disconnect/youtube", {});
+
+const getYoutubeData = async () =>
+	await getApiHandler<YoutubeData>("/api/analytic/youtube");
+
+const connectInstagram = async (body: InstagramConnectBody) =>
+	await postApiHandler("/api/connect/instagram", body);
+
+const getInstagramData = async () =>
+	await getApiHandler<InstagramData>("/api/analytic/instagram");
+
+const disconnectInstagram = async () =>
+	await postApiHandler("/api/disconnect/instagram", {});
+
+export {
+	getCurrentConnections,
+	connectInstagram,
+	connectYoutube,
+	getYoutubeData,
+	getInstagramData,
+	disconnectYoutube,
+	disconnectInstagram,
 };

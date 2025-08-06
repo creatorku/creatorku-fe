@@ -4,7 +4,7 @@ import { getToken } from "../lib/helpers/authHelpers";
 export interface ApiResponse<T = unknown> {
 	code: number;
 	message: string;
-	data: Record<string, T> | null;
+	data: T | null;
 }
 
 const api = axios.create({

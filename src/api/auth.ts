@@ -40,11 +40,8 @@ const login = async (body: LoginBody, rememberMe: boolean = false) => {
 	}
 };
 
-const logout = async () => {
+const logout = () => {
 	clearToken();
-	return {
-		status: "success",
-	};
 };
 
 const register = async (body: RegisterBody) => {
